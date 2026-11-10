@@ -6,13 +6,23 @@
 
 ## :alarm_clock: Next Meeting
 
+### Wednesday, 18 November 2026, 10:00 (FIT)
+
+- **What:** Object-oriented programming with flavors by David A. Moon  
+- **Paper:** [https://doi.org/10.1145/28697.28698](https://doi.org/10.1145/28697.28698)
+- **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
+- **Who:** Matej Pramnik
+- **Comment:** This paper describes Symbolics' 1986 redesign of Flavors, the object-oriented extension of Lisp born at the MIT Lisp Machine group in 1979 that introduced *mixins* to the world. The redesign is notable for replacing message passing with *generic functions* (separating the operation from the receiver's class, decades before this was mainstream), ordered multiple inheritance of flavor components, and a rich, user-extensible *method combination* facility (:before/:after daemons, wrappers, whoppers, `define-method-combination`), all compiled into efficient "combined methods" for high run-time performance. Flavors directly shaped CLOS, which the author co-designed, and through it every modern metaobject protocol. Read "History of Flavors" and "Basic Flavors Concepts" for the core model, and "Method Combination" plus "Defining New Method-Combination Types" for the paper's most influential idea; skim "Program Development Tools" and "Efficiency Considerations" (tools and timings for long-gone Symbolics hardware). At only 8 pages it reads quickly, and it shows how many ideas we consider _modern_ OOP were already fully formed on Lisp machines.
+
+## :books: Past Meetings
+
+### Wednesday, 4 November 2026, 10:00 (FIT)
+
 - **What:** Metaobject Protocols for Julia by Marcelo Santos and António Menezes Leitão
 - **Paper:** [https://doi.org/10.4230/OASIcs.SLATE.2022.13](https://doi.org/10.4230/OASIcs.SLATE.2022.13)
 - **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
 - **Who:** Michal Zacek
 - **Comment:** This paper proposes a metaobject protocol (MOP) for Julia, adding a CLOS-style object system implemented entirely with Julia's own metaprogramming (macros) and its JIT's run-time type specialization, claiming *zero runtime overhead*. Julia is interesting here as the host language: it deliberately lacks a rich object system (no inheritance from concrete types, composition over inheritance), yet its multiple dynamic dispatch and specialization-based compilation let the authors layer classic MOP features on top without paying for them at run time. Read Section 1 for the motivation and Julia background, and Section 3 for the core solution. Skim Section 2 if you're not familiar with the CLOS MOP (the classic "Art of the Metaobject Protocol" lineage). The article shows how much of a language can be rebuilt *from within*, treating language semantics as a user-extensible program.
-
-## :books: Past Meetings
 
 ### Wednesday, 21 October 2026, 10:00 (FIT)
 
