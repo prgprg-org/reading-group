@@ -6,6 +6,16 @@
 
 ## :alarm_clock: Next Meeting
 
+### Wednesday, 2 December 2026, 10:00 (FIT)
+
+- **What:** Fast Constraint Synthesis for C++ Function Templates by Shuo Ding and Qirun Zhang  
+- **Paper:** [https://doi.org/10.1145/3720422](https://doi.org/10.1145/3720422)
+- **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
+- **Who:** Vojtěch Brezina
+- **Comment:** Every C++ programmer knows the pain of a template error spewing pages of instantiation trivia instead of telling you what your type is actually missing. C++20 concepts were supposed to fix this, but writing constraints by hand is its own chore, and nobody is going to retrofit them onto a legacy codebase. This paper asks the obvious follow-up: why can't the compiler just infer the constraints from the template body? Section 2 gives the answer, the precise set of types a template accepts is uncomputable, so the tool settles for a sound under-approximation (constraints that may admit too much but never reject a type that would have compiled). The core of the paper is a lightweight inter-procedural static analysis built on the Clang frontend. Read "Preliminary" for the undecidability argument and the problem setup, and "Approach" for the mechanics (skim the simplified calculus and typing rules if the formalism gets heavy, the real action is in the backmap and the disjunctive overload handling); the case studies in Section 5 show concrete before/after error messages and are the most fun part, and Section 6.1 explains how inferred constraints get matched with named concepts so the output reads like `std::input_iterator` instead of a wall of conjunctions. Skim the evaluation section for the numbers. 
+
+## :books: Past Meetings
+
 ### Wednesday, 18 November 2026, 10:00 (FIT)
 
 - **What:** Object-oriented programming with flavors by David A. Moon  
@@ -13,8 +23,6 @@
 - **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
 - **Who:** Matej Pramnik
 - **Comment:** This paper describes Symbolics' 1986 redesign of Flavors, the object-oriented extension of Lisp born at the MIT Lisp Machine group in 1979 that introduced *mixins* to the world. The redesign is notable for replacing message passing with *generic functions* (separating the operation from the receiver's class, decades before this was mainstream), ordered multiple inheritance of flavor components, and a rich, user-extensible *method combination* facility (:before/:after daemons, wrappers, whoppers, `define-method-combination`), all compiled into efficient "combined methods" for high run-time performance. Flavors directly shaped CLOS, which the author co-designed, and through it every modern metaobject protocol. Read "History of Flavors" and "Basic Flavors Concepts" for the core model, and "Method Combination" plus "Defining New Method-Combination Types" for the paper's most influential idea; skim "Program Development Tools" and "Efficiency Considerations" (tools and timings for long-gone Symbolics hardware). At only 8 pages it reads quickly, and it shows how many ideas we consider _modern_ OOP were already fully formed on Lisp machines.
-
-## :books: Past Meetings
 
 ### Wednesday, 4 November 2026, 10:00 (FIT)
 
