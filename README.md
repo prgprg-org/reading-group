@@ -6,6 +6,16 @@
 
 ## :alarm_clock: Next Meeting
 
+### Wednesday, 16 December 2026, 10:00 (FIT)
+
+- **What:** CloudBuild: Microsoft's Distributed and Caching Build Service by Hamed Esfahani, Jonas Fietz, Qi Ke, Alexei Kolomiets, Erica Lan, Erik Mavrinac, Wolfram Schulte, Newton Sanches, and Srikanth Kandula
+- **Paper:** [https://doi.org/10.1145/2889160.2889222](https://doi.org/10.1145/2889160.2889222) (or on Microsoft's website [PDF](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/q_signed-2.pdf))
+- **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
+- **Who:** Volodymyr Plita
+- **Comment:** When is it safe for a build system to skip work? Ideally only when you can prove the task would produce the same output, but real build languages under-specify dependencies and real tools are non-deterministic. Instead of forcing teams to rewrite their build specs, CloudBuild accepts any build language that fulfills a file IO based contract, infers hidden dependencies automatically, and handles non-determinism so a stale cached artifact is never used. Skip the Section 2 primer if you know Make and Bazel, and read the design in Section 3, especially 3.3 on dependency extraction and 3.5 on the cache. Section 4 is the fun part: measured speedups of 1.3× to 10× and the onboarding war stories.
+
+## :books: Past Meetings
+
 ### Wednesday, 2 December 2026, 10:00 (FIT)
 
 - **What:** Fast Constraint Synthesis for C++ Function Templates by Shuo Ding and Qirun Zhang  
@@ -13,8 +23,6 @@
 - **Where:** Room T9:346, Thákurova 9, Praha 6 (see a [guide](https://help.fit.cvut.cz/rooms/index.html) and a [map](https://help.fit.cvut.cz/rooms/map.html#t9-3))
 - **Who:** Vojtěch Brezina
 - **Comment:** Every C++ programmer knows the pain of a template error spewing pages of instantiation trivia instead of telling you what your type is actually missing. C++20 concepts were supposed to fix this, but writing constraints by hand is its own chore, and nobody is going to retrofit them onto a legacy codebase. This paper asks the obvious follow-up: why can't the compiler just infer the constraints from the template body? Section 2 gives the answer, the precise set of types a template accepts is uncomputable, so the tool settles for a sound under-approximation (constraints that may admit too much but never reject a type that would have compiled). The core of the paper is a lightweight inter-procedural static analysis built on the Clang frontend. Read "Preliminary" for the undecidability argument and the problem setup, and "Approach" for the mechanics (skim the simplified calculus and typing rules if the formalism gets heavy, the real action is in the backmap and the disjunctive overload handling); the case studies in Section 5 show concrete before/after error messages and are the most fun part, and Section 6.1 explains how inferred constraints get matched with named concepts so the output reads like `std::input_iterator` instead of a wall of conjunctions. Skim the evaluation section for the numbers. 
-
-## :books: Past Meetings
 
 ### Wednesday, 18 November 2026, 10:00 (FIT)
 
